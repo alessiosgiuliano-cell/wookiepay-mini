@@ -6,8 +6,14 @@ export interface Konto {
 }
 
 export function ueberweisen(sender: Konto, empfaenger: Konto, betrag: number): string {
+  if (!Number.isFinite(betrag)) {
+    return "Fehler: Ungültiger Betrag!";
+  }
   if (betrag <= 0) {
-    throw new Error("Betrag muss größer als 0 sein!");
+    return "Fehler: Betrag muss größer als 0 sein!";
+  }
+  if (sender === empfaenger) {
+    return "Fehler: Sender und Empfänger dürfen nicht identisch sein!";
   }
   if (sender.guthaben < betrag) {
     return "Fehler: Nicht genug Credits!";
