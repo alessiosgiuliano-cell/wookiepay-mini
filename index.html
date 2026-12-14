@@ -2,13 +2,89 @@
 <html lang="de">
 <head>
   <meta charset="UTF-8">
-  <title>WookieePay Mini</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WookieePay Mini – Galactic Credits überweisen</title>
+  <meta name="description" content="Überweise Galactic Credits schnell und sicher zwischen Konten mit WookieePay Mini.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./index.css">
 </head>
-<body style="font-family: sans-serif; padding: 20px;">
-  <h1>🚀 WookieePay Mini</h1>
-  <p>Aktueller Kontostand von Chewbacca: <strong>1.000 Credits</strong></p>
-  <button onclick="alert('In einer echten App wird jetzt bank.ts aufgerufen!')">
-    100 Credits an Han Solo senden
-  </button>
+<body>
+  <main class="app-shell">
+    <header class="app-header">
+      <h1 class="app-title">WookieePay Mini</h1>
+      <span id="currency-label" class="app-currency">Galactic Credits</span>
+    </header>
+
+    <section class="transfer-card" aria-label="Überweisung">
+      <div id="accounts-list" class="accounts-list" aria-live="polite"></div>
+
+      <form id="transfer-form" class="transfer-form" novalidate>
+        <div class="field-row">
+          <div class="field">
+            <label for="sender-select">Von Konto</label>
+            <select id="sender-select" name="sender"></select>
+          </div>
+
+          <div class="field">
+            <label for="recipient-select">An Konto</label>
+            <select id="recipient-select" name="recipient"></select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="amount-input">Betrag (Credits)</label>
+          <input
+            id="amount-input"
+            name="amount"
+            type="number"
+            step="1"
+            value="100"
+            placeholder="z. B. 100"
+            required
+          >
+          <div class="quick-amounts" aria-label="Schnellbeträge">
+            <button type="button" class="quick-amount-btn" data-amount="50">+ 50</button>
+            <button type="button" class="quick-amount-btn" data-amount="100">+ 100</button>
+            <button type="button" class="quick-amount-btn" data-amount="250">+ 250</button>
+          </div>
+        </div>
+
+        <button id="send-button" type="submit" class="submit-btn">
+          Credits senden
+        </button>
+
+        <p id="error-banner" class="feedback-error" role="alert" hidden></p>
+
+        <div
+          id="success-banner"
+          class="success-banner"
+          role="status"
+          aria-live="polite"
+          hidden
+        >
+          <div class="success-icon-wrap" aria-hidden="true">
+            <span class="success-ripple"></span>
+            <span class="success-circle">
+              <svg class="success-check" viewBox="0 0 24 24">
+                <path d="M5 12.5l4.5 4.5L19 7.5"></path>
+              </svg>
+            </span>
+          </div>
+          <div class="success-copy">
+            <p class="success-headline">Geld erfolgreich gesendet</p>
+            <p id="success-detail" class="success-detail"></p>
+          </div>
+          <div class="success-progress" aria-hidden="true">
+            <div class="success-progress-bar"></div>
+          </div>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
 </body>
 </html>
